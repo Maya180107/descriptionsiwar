@@ -1,0 +1,1046 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MYTHORA : conception d’un réseau social littéraire intelligent et durable.">
+  <title>MYTHORA — Projet en 7 étapes</title>
+
+  <style>
+    :root {
+      --bg: #101019;
+      --surface: #191923;
+      --surface-light: #22212d;
+      --gold: #dcb980;
+      --gold-light: #f2ddba;
+      --text: #f3efe9;
+      --muted: #b8b1ae;
+      --border: rgba(220, 185, 128, 0.18);
+      --radius: 18px;
+      --max-width: 1150px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.75;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    .container {
+      width: min(90%, var(--max-width));
+      margin: auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(16, 16, 25, 0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--gold-light);
+      font-size: 1.4rem;
+      font-weight: bold;
+      letter-spacing: 0.22em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 20px;
+      font: 0.82rem Arial, sans-serif;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0 110px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(158, 113, 64, 0.18), transparent 38%),
+        radial-gradient(circle at 85% 70%, rgba(84, 63, 102, 0.16), transparent 32%),
+        var(--bg);
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      color: rgba(220, 185, 128, 0.4);
+      font-size: 2rem;
+      content: "✦";
+    }
+
+    .hero::before {
+      top: 20%;
+      left: 13%;
+    }
+
+    .hero::after {
+      right: 15%;
+      bottom: 22%;
+    }
+
+    .eyebrow {
+      margin: 0 0 20px;
+      color: var(--gold);
+      font: bold 0.75rem Arial, sans-serif;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--gold-light);
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      font-weight: normal;
+      letter-spacing: 0.14em;
+      line-height: 1.05;
+    }
+
+    .hero h2 {
+      max-width: 750px;
+      margin: 22px auto;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-weight: normal;
+    }
+
+    .hero p:not(.eyebrow) {
+      max-width: 630px;
+      margin: 0 auto 30px;
+      font-size: 1.05rem;
+    }
+
+    .slogan {
+      color: var(--gold) !important;
+      font-style: italic;
+      letter-spacing: 0.06em;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 24px;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      color: var(--gold-light);
+      font: bold 0.8rem Arial, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    .intro-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: #15141e;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      padding: 25px 0;
+      text-align: center;
+    }
+
+    .intro-grid strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 1rem;
+    }
+
+    .intro-grid span {
+      color: var(--muted);
+      font: 0.8rem Arial, sans-serif;
+    }
+
+    .section {
+      padding: 85px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:nth-of-type(even) {
+      background: #14141e;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 38px;
+    }
+
+    .number {
+      color: rgba(220, 185, 128, 0.5);
+      font-size: 3.5rem;
+      line-height: 1;
+    }
+
+    .section-heading h2 {
+      margin: 4px 0 0;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: normal;
+      line-height: 1.2;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+      padding: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .card h3,
+    .card h4 {
+      margin: 0 0 10px;
+      color: var(--gold-light);
+      font-weight: normal;
+      font-size: 1.25rem;
+    }
+
+    .card p:last-child,
+    .card ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .icon {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--gold);
+      font-size: 1.5rem;
+    }
+
+    ul,
+    ol {
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    li {
+      margin: 7px 0;
+    }
+
+    li::marker {
+      color: var(--gold);
+    }
+
+    .highlight {
+      margin: 25px 0;
+      padding: 24px 28px;
+      background: rgba(220, 185, 128, 0.07);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .highlight p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .subheading {
+      margin: 40px 0 18px;
+      color: var(--gold-light);
+      font-size: 1.5rem;
+      font-weight: normal;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 600px;
+    }
+
+    th,
+    td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #292433;
+      color: var(--gold-light);
+      font-weight: normal;
+    }
+
+    td {
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .flow-item {
+      position: relative;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .flow-item span {
+      color: var(--gold);
+      font: bold 0.75rem Arial, sans-serif;
+    }
+
+    .flow-item h4 {
+      margin: 10px 0;
+      font-size: 1rem;
+      font-weight: normal;
+      color: var(--gold-light);
+    }
+
+    .flow-item p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .timeline {
+      position: relative;
+      margin-left: 10px;
+      padding-left: 30px;
+      border-left: 1px solid var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin: 0 0 22px;
+    }
+
+    .timeline-item::before {
+      position: absolute;
+      top: 10px;
+      left: -36px;
+      width: 11px;
+      height: 11px;
+      background: var(--gold);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .timeline-item p {
+      margin: 0;
+    }
+
+    .timeline-item strong {
+      color: var(--gold-light);
+    }
+
+    .conclusion {
+      padding: 100px 0;
+      text-align: center;
+      background: radial-gradient(circle at center, #292333, var(--bg) 70%);
+    }
+
+    .conclusion h2 {
+      margin: 0 0 20px;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: normal;
+    }
+
+    .conclusion p {
+      max-width: 760px;
+      margin: 0 auto 24px;
+    }
+
+    .quote {
+      color: var(--gold-light) !important;
+      font-size: 1.2rem;
+      font-style: italic;
+    }
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      font: 0.8rem Arial, sans-serif;
+    }
+
+    @media (max-width: 850px) {
+      .grid,
+      .flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-inner {
+        padding: 15px 0;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 12px;
+      }
+
+      html {
+        scroll-padding-top: 140px;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .hero {
+        padding: 85px 0;
+      }
+
+      .intro-grid,
+      .grid,
+      .grid.two,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .section-heading {
+        grid-template-columns: 55px 1fr;
+        gap: 12px;
+      }
+
+      .number {
+        font-size: 2.6rem;
+      }
+
+      .nav-links {
+        font-size: 0.72rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="logo" href="#accueil">MYTHORA</a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#etape1">01. Problème</a>
+        <a href="#etape2">02. Fonctionnalités</a>
+        <a href="#etape3">03. IA</a>
+        <a href="#etape4">04. Données</a>
+        <a href="#etape5">05. Fonctionnement</a>
+        <a href="#etape6">06. Scénario</a>
+        <a href="#etape7">07. Responsabilité</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container">
+        <p class="eyebrow">Marketing digital · Projet d’application web intelligente</p>
+        <h1>MYTHORA</h1>
+        <h2>Un réseau social littéraire intelligent et durable</h2>
+        <p>
+          Un univers où les lecteurs découvrent, partagent et donnent une
+          seconde vie aux livres.
+        </p>
+        <p class="slogan">Read. Share. Connect. Discover.</p>
+        <a class="button" href="#etape1">Découvrir les 7 étapes ↓</a>
+      </div>
+    </section>
+
+    <div class="intro-strip">
+      <div class="container intro-grid">
+        <div>
+          <strong>Communauté</strong>
+          <span>Des lecteurs réunis par leurs passions</span>
+        </div>
+        <div>
+          <strong>Intelligence</strong>
+          <span>Une expérience littéraire personnalisée</span>
+        </div>
+        <div>
+          <strong>Durabilité</strong>
+          <span>Une nouvelle vie pour chaque livre</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ÉTAPE 1 -->
+    <section class="section" id="etape1">
+      <div class="container">
+        <div class="section-heading">
+          <div class="number">01</div>
+          <div>
+            <p class="eyebrow">Étape 01</p>
+            <h2>De l’identification du problème à la solution</h2>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <article class="card">
+            <span class="icon">✧</span>
+            <h3>La problématique</h3>
+            <p>
+              Les lecteurs utilisent souvent plusieurs plateformes pour suivre
+              leurs lectures, découvrir des livres et échanger. Leur expérience
+              reste dispersée.
+            </p>
+            <ul>
+              <li>Peu d’espaces de discussion spécialisés par genre.</li>
+              <li>Difficulté à rencontrer des lecteurs aux goûts similaires.</li>
+              <li>Recommandations parfois trop générales.</li>
+              <li>Risque de spoilers dans les discussions.</li>
+              <li>Manque de solutions simples pour faire circuler les livres.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="icon">☾</span>
+            <h3>La cible</h3>
+            <p>MYTHORA s’adresse principalement :</p>
+            <ul>
+              <li>Aux passionnés de lecture, notamment les jeunes et étudiants.</li>
+              <li>Aux amateurs de Fantasy, Romance, Thriller, Mystery et Science Fiction.</li>
+              <li>Aux personnes souhaitant découvrir et partager des livres.</li>
+              <li>Aux lecteurs recherchant une communauté adaptée à leurs goûts.</li>
+              <li>Aux personnes intéressées par l’achat, le prêt et l’échange de livres.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="highlight">
+          <p>
+            <strong>Problématique centrale :</strong> Comment créer une
+            plateforme intelligente qui rassemble les lecteurs, personnalise
+            leur expérience littéraire et facilite le partage ainsi que la
+            circulation des livres ?
+          </p>
+        </div>
+
+        <h3 class="subheading">La solution proposée</h3>
+        <p>
+          MYTHORA réunit bibliothèque personnelle, profils personnalisables,
+          communautés thématiques, publications, messagerie, assistant
+          littéraire intelligent et marketplace de livres physiques.
+        </p>
+        <p>
+          <strong>Objectif :</strong> transformer la lecture individuelle en une
+          expérience sociale, interactive, personnalisée, intelligente et durable.
+        </p>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 2 -->
+    <section class="section" id="etape2">
+      <div class="container">
+        <div class="section-heading">
+          <div class="number">02</div>
+          <div>
+            <p class="eyebrow">Étape 02</p>
+            <h2>Fonctionnalités et originalité de la solution</h2>
+          </div>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <span class="icon">📚</span>
+            <h3>Personal Library & Dynamic Profiles</h3>
+            <p>
+              Une bibliothèque pour classer les livres lus, en cours et à lire,
+              suivre sa progression et partager ses favoris, avis et citations.
+            </p>
+            <p>
+              Le profil peut adopter un univers Fantasy, Romance, Thriller,
+              Science Fiction ou Horror selon les préférences du lecteur.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="icon">✦</span>
+            <h3>Literary Communities</h3>
+            <p>
+              Des communautés par genre pour discuter, recommander des livres,
+              organiser des clubs de lecture et rencontrer d’autres lecteurs.
+            </p>
+            <p>
+              Le fil d’actualité permet de publier, aimer, commenter et partager.
+              Une messagerie privée facilite les échanges directs.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="icon">✺</span>
+            <h3>Book AI</h3>
+            <p>
+              Un assistant littéraire capable de proposer des résumés,
+              d’expliquer des personnages, de recommander des œuvres et
+              d’aider à animer les clubs de lecture.
+            </p>
+            <p>
+              Il prend en compte les préférences et la progression de lecture
+              pour chercher à éviter les spoilers.
+            </p>
+          </article>
+        </div>
+
+        <h3 class="subheading">Fonctionnalités complémentaires</h3>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Marketplace</h3>
+            <p>
+              Acheter, vendre, prêter, emprunter ou échanger des livres
+              physiques grâce à des annonces et au contact direct entre membres.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Book to Screen</h3>
+            <p>
+              Découvrir les adaptations en films et séries, les comparer aux
+              œuvres originales et partager son avis.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Book Reviews</h3>
+            <p>
+              Consulter pour chaque livre sa description, sa note moyenne,
+              les critiques, commentaires et citations des lecteurs.
+            </p>
+          </article>
+        </div>
+
+        <div class="highlight">
+          <p>
+            <strong>Valeur ajoutée :</strong> MYTHORA combine réseau social,
+            profils dynamiques, intelligence artificielle, recommandations
+            personnalisées et économie circulaire dans un seul environnement.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 3 -->
+    <section class="section" id="etape3">
+      <div class="container">
+        <div class="section-heading">
+          <div class="number">03</div>
+          <div>
+            <p class="eyebrow">Étape 03</p>
+            <h2>Choix et justification de l’approche d’intelligence artificielle</h2>
+          </div>
+        </div>
+
+        <p>
+          Plusieurs approches sont possibles : agent IA, RAG, architecture
+          multi-agents ou combinaison de plusieurs méthodes. Pour Book AI,
+          l’approche proposée associe <strong>RAG + Agent IA</strong>.
+        </p>
+
+        <div class="grid two">
+          <article class="card">
+            <span class="icon">⌕</span>
+            <h3>RAG — Retrieval-Augmented Generation</h3>
+            <p>
+              Le RAG recherche des informations pertinentes dans une base de
+              connaissances avant de générer une réponse.
+            </p>
+            <ul>
+              <li>Informations bibliographiques et métadonnées.</li>
+              <li>Résumés provenant de sources autorisées.</li>
+              <li>Informations sur les auteurs, personnages et adaptations.</li>
+              <li>Contenus de la plateforme accessibles selon les autorisations.</li>
+            </ul>
+            <p>
+              Son rôle est de contextualiser les réponses et de limiter les
+              informations incorrectes ou inventées.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="icon">✧</span>
+            <h3>Agent IA</h3>
+            <p>
+              L’agent analyse la demande, choisit les actions nécessaires et
+              utilise les outils disponibles.
+            </p>
+            <ul>
+              <li>Analyser les goûts et recommander des livres.</li>
+              <li>Répondre aux questions sur une œuvre.</li>
+              <li>Tenir compte de la progression du lecteur.</li>
+              <li>Résumer les discussions et proposer des sujets.</li>
+              <li>Aider à trouver des livres à emprunter ou échanger.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="highlight">
+          <p>
+            <strong>Justification :</strong> le RAG récupère les informations
+            disponibles, tandis que l’agent utilise le contexte du lecteur pour
+            réaliser la tâche. Le projet pourra évoluer vers plusieurs agents
+            spécialisés si nécessaire.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 4 -->
+    <section class="section" id="etape4">
+      <div class="container">
+        <div class="section-heading">
+          <div class="number">04</div>
+          <div>
+            <p class="eyebrow">Étape 04</p>
+            <h2>Données, connaissances et outils nécessaires</h2>
+          </div>
+        </div>
+
+        <h3 class="subheading">Les données nécessaires</h3>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Type de données</th>
+                <th>Source</th>
+                <th>Utilité</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Profils utilisateurs</td><td>Inscription et profils</td><td>Personnalisation</td></tr>
+              <tr><td>Préférences littéraires</td><td>Profil utilisateur</td><td>Recommandations</td></tr>
+              <tr><td>Informations sur les livres</td><td>Open Library / Google Books</td><td>Identification et recherche</td></tr>
+              <tr><td>Progression de lecture</td><td>Bibliothèque personnelle</td><td>Prévention des spoilers</td></tr>
+              <tr><td>Publications et commentaires</td><td>Communauté MYTHORA</td><td>Discussions et interactions</td></tr>
+              <tr><td>Citations et avis</td><td>Utilisateurs</td><td>Partage littéraire</td></tr>
+              <tr><td>Adaptations</td><td>TMDB</td><td>Informations sur les films et séries</td></tr>
+              <tr><td>Annonces de livres</td><td>Utilisateurs</td><td>Vente, prêt et échange</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subheading">Modèle et technologies envisagés</h3>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Interface et serveur</h3>
+            <ul>
+              <li>Frontend : React / Next.js.</li>
+              <li>Backend : Node.js.</li>
+              <li>Base de données : PostgreSQL.</li>
+              <li>Discussions en temps réel : WebSockets.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Intelligence artificielle</h3>
+            <ul>
+              <li>Modèle de langage, comme GPT ou Gemini.</li>
+              <li>API d’un modèle de langage.</li>
+              <li>Recherche documentaire RAG.</li>
+              <li>Base vectorielle et agent IA.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Sources externes</h3>
+            <ul>
+              <li>Open Library.</li>
+              <li>Google Books.</li>
+              <li>TMDB pour les adaptations.</li>
+            </ul>
+            <p>
+              Les technologies finales dépendront des ressources et de la
+              complexité du prototype.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 5 -->
+    <section class="section" id="etape5">
+      <div class="container">
+        <div class="section-heading">
+          <div class="number">05</div>
+          <div>
+            <p class="eyebrow">Étape 05</p>
+            <h2>Schéma de fonctionnement de la solution</h2>
+          </div>
+        </div>
+
+        <h3 class="subheading">Fonctionnement de Book AI</h3>
+        <p>
+          <strong>Entrées :</strong> question, livre concerné, préférences,
+          progression de lecture et historique des interactions autorisées.
+        </p>
+
+        <div class="flow">
+          <div class="flow-item">
+            <span>01</span>
+            <h4>Analyse</h4>
+            <p>L’agent identifie le besoin du lecteur.</p>
+          </div>
+          <div class="flow-item">
+            <span>02</span>
+            <h4>Recherche RAG</h4>
+            <p>Le système recherche les informations pertinentes.</p>
+          </div>
+          <div class="flow-item">
+            <span>03</span>
+            <h4>Contexte</h4>
+            <p>Le profil et la progression sont pris en compte.</p>
+          </div>
+          <div class="flow-item">
+            <span>04</span>
+            <h4>Génération</h4>
+            <p>Le modèle crée une réponse personnalisée.</p>
+          </div>
+          <div class="flow-item">
+            <span>05</span>
+            <h4>Résultat</h4>
+            <p>Le lecteur reçoit une réponse adaptée à son contexte.</p>
+          </div>
+        </div>
+
+        <h3 class="subheading">Fonctionnement de la marketplace</h3>
+        <div class="card">
+          <ol>
+            <li>Un membre souhaite vendre, prêter ou échanger un livre.</li>
+            <li>Il publie une annonce avec le titre, la couverture, l’état et le type de transaction.</li>
+            <li>Les autres membres consultent et recherchent les annonces.</li>
+            <li>Une personne intéressée contacte le propriétaire.</li>
+            <li>Les deux membres conviennent des conditions et organisent la transaction.</li>
+            <li>Ils peuvent ensuite évaluer leur expérience.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 6 -->
+    <section class="section" id="etape6">
+      <div class="container">
+        <div class="section-heading">
+          <div class="number">06</div>
+          <div>
+            <p class="eyebrow">Étape 06</p>
+            <h2>Scénario concret d’utilisation</h2>
+          </div>
+        </div>
+
+        <p>
+          Une lectrice passionnée de Fantasy découvre MYTHORA et rejoint
+          la plateforme.
+        </p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <p><strong>01 — Inscription.</strong> Elle crée son compte et choisit Fantasy, Dark Fantasy et Romance.</p>
+          </div>
+          <div class="timeline-item">
+            <p><strong>02 — Profil.</strong> Elle personnalise son profil inspiré de l’univers Fantasy.</p>
+          </div>
+          <div class="timeline-item">
+            <p><strong>03 — Bibliothèque.</strong> Elle ajoute ses livres favoris et indique sa lecture en cours.</p>
+          </div>
+          <div class="timeline-item">
+            <p><strong>04 — Communauté.</strong> Elle rejoint la communauté Fantasy et discute avec d’autres lecteurs.</p>
+          </div>
+          <div class="timeline-item">
+            <p><strong>05 — Partage.</strong> Elle publie une citation que les autres membres peuvent aimer et commenter.</p>
+          </div>
+          <div class="timeline-item">
+            <p><strong>06 — Book AI.</strong> Elle demande l’explication d’un événement sans découvrir la suite. L’assistant tient compte de sa progression.</p>
+          </div>
+          <div class="timeline-item">
+            <p><strong>07 — Adaptation.</strong> Elle découvre l’adaptation d’un livre en série et partage son avis.</p>
+          </div>
+          <div class="timeline-item">
+            <p><strong>08 — Échange.</strong> Après sa lecture, elle propose son livre sur la marketplace et organise un échange avec un autre membre.</p>
+          </div>
+        </div>
+
+        <div class="highlight">
+          <p>
+            <strong>Résultat :</strong> une expérience littéraire complète,
+            de la découverte à la lecture, puis du partage à la réutilisation
+            du livre par un autre lecteur.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 7 -->
+    <section class="section" id="etape7">
+      <div class="container">
+        <div class="section-heading">
+          <div class="number">07</div>
+          <div>
+            <p class="eyebrow">Étape 07</p>
+            <h2>Contraintes et responsabilité</h2>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <article class="card">
+            <h3>Contraintes techniques et économiques</h3>
+            <ul>
+              <li>Coût des appels aux modèles de langage.</li>
+              <li>Protection des données personnelles.</li>
+              <li>Gestion des publications, commentaires et messages.</li>
+              <li>Fiabilité des informations générées.</li>
+              <li>Gestion des transactions et modération des communautés.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Solutions envisagées</h3>
+            <ul>
+              <li>Limiter les appels inutiles à l’IA.</li>
+              <li>Mettre en cache les réponses fréquentes.</li>
+              <li>Optimiser les recherches documentaires.</li>
+              <li>Choisir des modèles adaptés aux demandes.</li>
+              <li>Développer progressivement les fonctionnalités.</li>
+              <li>Prévoir des outils de modération et de signalement.</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 class="subheading">Responsabilité éthique et juridique</h3>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Données personnelles</h3>
+            <p>Protéger les profils et historiques, et permettre aux utilisateurs de contrôler leurs informations partagées.</p>
+          </article>
+
+          <article class="card">
+            <h3>Fiabilité de l’IA</h3>
+            <p>Privilégier les sources vérifiables et signaler les réponses incertaines.</p>
+          </article>
+
+          <article class="card">
+            <h3>Protection contre les spoilers</h3>
+            <p>Respecter la progression de lecture et prévoir des avertissements dans les discussions.</p>
+          </article>
+
+          <article class="card">
+            <h3>Droit d’auteur</h3>
+            <p>Respecter les droits des auteurs et éviter la reproduction non autorisée de longs extraits protégés.</p>
+          </article>
+
+          <article class="card">
+            <h3>Modération</h3>
+            <p>Appliquer des règles de conduite et limiter les abus, le harcèlement et les contenus inappropriés.</p>
+          </article>
+
+          <article class="card">
+            <h3>Confiance et transactions</h3>
+            <p>Prévoir des règles claires, des évaluations et un système de signalement entre membres.</p>
+          </article>
+        </div>
+
+        <h3 class="subheading">Une dimension durable</h3>
+
+        <div class="highlight">
+          <p>
+            MYTHORA encourage le prêt et l’échange pour prolonger la durée de
+            vie des livres, réduire le gaspillage, faciliter l’accès à la lecture
+            et développer des communautés culturelles collaboratives.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="conclusion">
+      <div class="container">
+        <p class="eyebrow">Conclusion générale</p>
+        <h2>Chaque livre mérite une histoire de plus.</h2>
+        <p>
+          MYTHORA associe bibliothèque personnelle, communautés interactives,
+          intelligence artificielle et marketplace pour créer un espace où les
+          lecteurs peuvent découvrir, échanger et donner une seconde vie aux livres.
+        </p>
+        <p class="quote">
+          “Every book opens a new universe, every reader becomes part of the story.”
+        </p>
+        <a class="button" href="#accueil">Retour en haut ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      MYTHORA · Projet Marketing Digital · Read. Share. Connect. Discover.
+    </div>
+  </footer>
+</body>
+</html>
+```
